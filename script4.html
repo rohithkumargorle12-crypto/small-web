@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+    function get(){
+    a=document.getElementById("n1").value;
+    b=document.getElementById("n2").value;
+    c=document.getElementById("n3").value;
+    d=document.getElementById("n4").value;
+    let pattern=/^[A-Za-z ]+$/;   <!-- ^-start , +$-end-->
+    if (a==""){
+      alert("Name cannot be empty");
+      return false;
+    }
+    else if(!a.match(pattern)){
+      alert("Only characters are allowed");
+      return false;
+    }
+    else if(b.length<10 || b.length>10){
+      alert("Enter 10 digit mobile number");
+      return false;
+    }
+    else if(c!=d){
+      alert("Password does not match");
+      return false;
+    }
+    else return true;
+   }
+   </script>
+</head>
+<script>
+  function show(){
+    document.getElementById("n1").style.backgroundColor="skyblue";
+  }
+  function mssg(){
+    document.getElementById("n1").style.backgroundColor=""
+  }
+</script>
+<body>
+  <form onsubmit="return get()" action="http://127.0.0.1:5500/praccss.html">
+    Name: <br>
+    <input type="text" id="n1" onfocus="show()" onblur="mssg()" placeholder="Enter name">
+    <br><br><br>
+    Mobile Number:<br>
+    <input type="number" id="n2" placeholder="Enter phone number">
+    <br><br><br>
+    Password: <br>
+    <input type="password" id="n3">
+    <br><br><br>
+    Confirm password: <br>
+    <input type="password" id="n4">
+    <br><br><br>
+    <input type="submit" value="submit">
+  </form>
+<br><hr><br>
+<script>
+    function mouseEvent() {
+        document.write("Mouse Clicked");
+    }
+</script>
+<p onclick="mouseEvent()">Hello</p>
+<h3>Events</h3>
+<p id="output">Hiii</p>
+<script>
+    document.getElementById("output").addEventListener("dblclick",function(){
+        document.getElementById("output").style.backgroundColor="blue";
+    });
+</script>
+<script>
+    document.addEventListener("keypress",function(anyevent){
+        document.getElementById("output").innerHTML="key pressed:"+anyevent.key;
+    });
+</script>
+<script>
+    document.addEventListener("keyup",function(anyevent){
+        document.getElementById("output").innerHTML="key pressed:"+anyevent.key;
+    })
+</script>
+<script>
+    function keyDownHandler(event){
+        document.write("ket pressed: "+event.key);
+    }
+</script>
+<h3>Key-Board based event example</h3>
+<input type="text" onkeydown="keyDownHandler(event)" placeholder="Type something...">
+</body>
+</html>
